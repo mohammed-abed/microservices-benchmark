@@ -1,0 +1,60 @@
+# Core
+Flask==2.3.0
+requests==2.31.0
+gunicorn==21.2.0
+
+# Metrics
+prometheus-client==0.17.0
+
+# Load testing
+numpy==1.24.0
+pandas==2.0.0
+
+# Visualization
+matplotlib==3.7.0
+seaborn==0.12.0
+
+# Analysis
+scipy==1.10.0
+
+# Utilities
+tqdm==4.65.0
+python-dateutil==2.8.2
+```
+
+**docker-compose.yml**
+```yaml
+version: '3.8'
+
+services:
+  service-a:
+    build: ./services/service-a
+    ports:
+      - "5000:5000"
+    environment:
+      - SERVICE_B_URL=http://service-b:5001
+      - SERVICE_C_URL=http://service-c:5002
+    depends_on:
+      - service-b
+      - service-c
+    networks:
+      - microservices
+
+  service-b:
+    build: ./services/service-b
+    ports:
+      - "5001:5001"
+    networks:
+      - microservices
+
+  service-c:
+    build: ./services/service-c
+    ports:
+      - "5002:5002"
+    networks:
+      - microservices
+
+networks:
+  microservices:
+    driver: bridge
+
