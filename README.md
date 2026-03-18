@@ -359,7 +359,7 @@ kubectl exec -it <pod-name> -c <container> -- curl service-b:5001/health
 ## Citation
 
 ```bibtex
-@misc{microservices-benchmark-2024,
+@misc{mi_croservices-benchmark-2024,
   author = {Mohammed Aabed },
   title = {Microservices Performance Benchmark: Service Mesh Overhead Analysis},
   year = {2024},
@@ -393,6 +393,6 @@ Mohammed Aabed - maabed90@students.iugaza.edu.ps
 Project Link: [https://github.com/mohammed-abed/microservices-benchmark](https://github.com/mohammed-abed/microservices-benchmark)
 
 
-## Note
-This project was primarily developed offline. The full project was uploaded to GitHub upon completion, which may result in commit dates appearing close together. The commit history does not reflect the actual development timeline.
+## Development note: 
 
+This project was built offline and pushed to GitHub upon completion rather than incrementally. I was based in Gaza during this period, where consistent internet access was not reliably available. The commit history does not reflect the actual development timeline."
